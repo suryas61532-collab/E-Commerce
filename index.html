@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Platform</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f4f4;
+      color: #222;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    header h1 {
+      font-size: 28px;
+    }
+
+    .cart {
+      background: #ff9800;
+      padding: 10px 15px;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+
+    .hero {
+      height: 300px;
+      background: linear-gradient(to right, #111, #444);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .hero h2 {
+      font-size: 42px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero button {
+      padding: 12px 25px;
+      border: none;
+      background: #ff9800;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .hero button:hover {
+      background: #e68900;
+    }
+
+    .products {
+      padding: 50px 20px;
+    }
+
+    .products h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 36px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 20px;
+    }
+
+    .card-content h3 {
+      margin-bottom: 10px;
+    }
+
+    .price {
+      color: #ff9800;
+      font-size: 20px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .card-content button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #111;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .card-content button:hover {
+      background: #333;
+    }
+
+    .features {
+      background: white;
+      padding: 50px 20px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .feature-box {
+      background: #f9f9f9;
+      padding: 30px;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .feature-box h3 {
+      margin-bottom: 15px;
+    }
+
+    footer {
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    @media(max-width: 768px) {
+      .hero h2 {
+        font-size: 30px;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>ShopX</h1>
+    <div class="cart">🛒 Cart: <span id="cart-count">0</span></div>
+  </header>
+
+  <section class="hero">
+    <h2>Modern E-Commerce Platform</h2>
+    <p>Buy trending products with fast delivery and secure checkout.</p>
+    <button onclick="scrollToProducts()">Shop Now</button>
+  </section>
+
+  <section class="products" id="products">
+    <h2>Featured Products</h2>
+
+   <div class="product-grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop" alt="Shoes">
+        <div class="card-content">
+          <h3>Running Shoes</h3>
+          <div class="price">₹2999</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop" alt="Fashion">
+        <div class="card-content">
+          <h3>Women's Fashion</h3>
+          <div class="price">₹1999</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop" alt="Mobile">
+        <div class="card-content">
+          <h3>Smartphone</h3>
+          <div class="price">₹24999</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?q=80&w=1200&auto=format&fit=crop" alt="Headphones">
+        <div class="card-content">
+          <h3>Wireless Headphones</h3>
+          <div class="price">₹3999</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  
+
+
+
+
+  <section class="products" id="products">
+    
+
+   <div class="product-grid">
+      <div class="card">
+        <img src="https://quapri.in/wp-content/uploads/2024/04/Metallic-Ballpoint-Pens-Black.webp" alt="Shoes">
+        <div class="card-content">
+          <h3>Ballpoint Pen</h3>
+          <div class="price">₹50</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRpFr6M--UrNHVCmn7o4wXL8DRp5sK_sPbVrA&s" alt="Fashion">
+        <div class="card-content">
+          <h3>Dolls Car</h3>
+          <div class="price">₹1299</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://static.vecteezy.com/system/resources/previews/070/055/848/non_2x/cute-teddy-bear-holding-red-heart-symbolizing-love-affection-gift-and-childhood-toy-free-png.png" alt="Mobile">
+        <div class="card-content">
+          <h3>Deddy Bears</h3>
+          <div class="price">₹1599</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://img.freepik.com/premium-psd/cute-blue-tiger-backpack-kids-school-bag_554682-21411.jpg?semt=ais_hybrid&w=740&q=80" alt="Headphones">
+        <div class="card-content">
+          <h3>School Bag</h3>
+          <div class="price">₹999</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  
+
+<section class="products" id="products">
+    
+
+   <div class="product-grid">
+      <div class="card">
+        <img src="https://quapri.in/wp-content/uploads/2024/06/Thermos-Bottle-500ml.webp" alt="Shoes">
+        <div class="card-content">
+          <h3>Water Bottles</h3>
+          <div class="price">₹1299</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://www.tpstech.in/cdn/shop/files/51xJU-cg2BL._SL1500.jpg?v=1700547772" alt="Fashion">
+        <div class="card-content">
+          <h3>Hp Pen Drive</h3>
+          <div class="price">₹1199</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://i5.walmartimages.com/seo/POEDAGAR-Men-Watch-Luxury-Business-Quartz-Watches-Stainless-Stain-Strap-Sport-Chronograph-Men-s-Wristwatch-Waterproof-Luminous_c0969271-14ea-4288-905b-d1d957bd0533.cce24305781bed21507d8a8716b8615c.jpeg" alt="Mobile">
+        <div class="card-content">
+          <h3>Poedagar Men's Quartz Watch</h3>
+          <div class="price">₹10999</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <img src="https://m.media-amazon.com/images/I/614jMHrmlHL.jpg" alt="Headphones">
+        <div class="card-content">
+          <h3>Analog Alarm Clock</h3>
+          <div class="price">₹1999</div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+      </div>
+</div>
+ <section class="features">
+    <div class="feature-grid">
+
+      <div class="feature-box">
+        <h3>🚚 Fast Delivery</h3>
+        <p>Quick and secure shipping across India.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>💳 Secure Payments</h3>
+        <p>100% secure payment gateway integration.</p>
+      </div>
+
+      <div class="feature-box">
+        <h3>⭐ Premium Quality</h3>
+        <p>Best quality products with trusted brands.</p>
+      </div>
+
+    </div>
+  </section>
+  
+
+
+  
+
+  <footer>
+    <p>© 2026 ShopX E-Commerce Platform | Frontend Developer Project</p>
+  </footer>
+
+  <script>
+    let cartCount = 0;
+
+    function addToCart() {
+      cartCount++;
+      document.getElementById('cart-count').innerText = cartCount;
+
+     
+    }
+
+    function scrollToProducts() {
+      document.getElementById('products').scrollIntoView({
+        behavior: 'smooth'
+      });
+    }
+  </script>
+
+</body>
+</html>
